@@ -1,0 +1,65 @@
+Wedding Invitation Website
+· html
+<head>
+    }
+<section>
+  <div class="card">
+    <h2>Дата и место</h2>
+    <p>4 июля 2026</p>
+    <p>г. Благовещенск</p>
+    <p>База отдыха «Берлога»</p>
+    <a class="btn" href="https://yandex.ru/maps" target="_blank">Открыть карту</a>
+  </div>
+
+  <div class="card timeline">
+    <h2>Тайминг дня</h2>
+    <p>15:00 — Сбор гостей</p>
+    <p>15:30 — Церемония</p>
+    <p>16:30 — Фуршет</p>
+    <p>18:00 — Банкет</p>
+    <p>21:00 — Танцы</p>
+  </div>
+
+  <div class="card">
+    <h2>Подтвердите присутствие</h2>
+    <form action="https://formspree.io/f/your-id" method="POST">
+      <input type="text" name="name" placeholder="Ваше имя" required><br>
+      <button type="submit">Отправить</button>
+    </form>
+    <p style="font-size:12px; opacity:0.6">(я подключу форму — скажи, если хочешь Google Таблицу)</p>
+  </div>
+</section>
+
+<footer>
+  С любовью, Алина и Кирилл
+</footer>
+
+<script>
+  // Таймер
+  const weddingDate = new Date("2026-07-04T15:00:00");
+  const countdownEl = document.getElementById('countdown');
+
+  setInterval(() => {
+    const now = new Date();
+    const diff = weddingDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+    countdownEl.innerHTML = `До свадьбы: ${days} дней ${hours} часов`;
+  }, 1000);
+
+  // Анимация
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  });
+
+  document.querySelectorAll('.card').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
